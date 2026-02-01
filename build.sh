@@ -2,9 +2,9 @@
 
 set -e
 
-echo "🔨 Building TimeTracker..."
+echo "🔨 Building TimeTracker (Release)..."
 
-swift build
+swift build -c release
 
 echo "📦 Creating .app bundle..."
 rm -rf TimeTracker.app
@@ -12,12 +12,16 @@ mkdir -p TimeTracker.app/Contents/MacOS
 mkdir -p TimeTracker.app/Contents/Resources
 
 echo "📋 Copying executable..."
-cp .build/debug/TimeTracker TimeTracker.app/Contents/MacOS/
+cp .build/release/TimeTracker TimeTracker.app/Contents/MacOS/
 
 echo "📋 Copying Info.plist..."
 cp Resources/Info.plist TimeTracker.app/Contents/
+
+echo "📋 Copying app icon..."
+cp Resources/AppIcon.icns TimeTracker.app/Contents/Resources/
 
 echo "✍️  Code signing..."
 codesign --force --deep --sign - TimeTracker.app
 
 echo "✅ Build complete: TimeTracker.app"
+ls -lh TimeTracker.app
