@@ -4,46 +4,48 @@ struct CategoryDetailView: View {
     let statistics: [TimeStatistics]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 6) {
             Text("分类详情")
-                .font(.headline)
+                .font(.subheadline)
 
             if statistics.isEmpty {
                 Text("暂无数据")
                     .foregroundColor(.secondary)
                     .frame(maxWidth: .infinity, alignment: .center)
-                    .padding(.vertical, 20)
+                    .padding(.vertical, 12)
             } else {
-                VStack(alignment: .leading, spacing: 8) {
-                    ForEach(statistics) { stat in
-                        HStack {
+                VStack(alignment: .leading, spacing: 0) {
+                    ForEach(Array(statistics.enumerated()), id: \.element) { index, stat in
+                        HStack(spacing: 8) {
                             Circle()
                                 .fill(Color(hex: stat.calendarColor))
-                                .frame(width: 12, height: 12)
+                                .frame(width: 8, height: 8)
 
                             Text(stat.calendarTitle)
-                                .font(.body)
+                                .font(.caption)
+                                .lineLimit(1)
 
                             Spacer()
 
                             Text(stat.formattedTime)
-                                .font(.body)
+                                .font(.caption)
                                 .fontWeight(.medium)
 
                             Text("(\(stat.eventCount))")
-                                .font(.caption)
+                                .font(.caption2)
                                 .foregroundColor(.secondary)
                         }
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
-                        .background(Color.gray.opacity(0.05))
-                        .cornerRadius(8)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(Color.clear)
+                        
+                        if index < statistics.count - 1 {
+                            Divider()
+                                .padding(.leading, 8)
+                        }
                     }
                 }
             }
         }
-        .padding()
-        .background(Color.gray.opacity(0.1))
-        .cornerRadius(12)
     }
 }
