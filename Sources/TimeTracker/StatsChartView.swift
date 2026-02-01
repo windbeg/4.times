@@ -5,28 +5,40 @@ struct StatsChartView: View {
     let statistics: [TimeStatistics]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: 8) {
             Text("时间分布")
-                .font(.headline)
+                .font(.subheadline)
 
             if statistics.isEmpty {
                 Text("暂无数据")
                     .foregroundColor(.secondary)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 150)
             } else {
-                Chart(statistics) { stat in
-                    SectorMark(
-                        angle: .value("时间", stat.totalHours),
-                        innerRadius: .ratio(0.5),
-                        angularInset: 2
-                    )
-                    .foregroundStyle(colorForStat(stat))
+                ZStack {
+                    Chart(statistics) { stat in
+                        SectorMark(
+                            angle: .value("时间", stat.totalHours),
+                            innerRadius: .ratio(0.5),
+                            angularInset: 2
+                        )
+                        .foregroundStyle(colorForStat(stat))
+                    }
+                    .overlay(alignment: .center) {
+                        let totalHours = statistics.reduce(0) { $0 + $1.totalHours }
+                        VStack(spacing: 2) {
+                            Text("总计")
+                                .font(.caption2)
+                                .foregroundColor(.secondary)
+                            Text("\(Int(totalHours))h")
+                                .font(.headline)
+                                .fontWeight(.bold)
+                        }
+                    }
+                    .frame(height: 150)
                 }
-                .frame(height: 200)
             }
         }
-        .padding()
-        .background(Color.gray.opacity(0.1))
-        .cornerRadius(12)
     }
 
     private func colorForStat(_ stat: TimeStatistics) -> Color {

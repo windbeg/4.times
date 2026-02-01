@@ -86,9 +86,9 @@ struct MenuBarView: View {
     @State private var viewModel = MenuBarViewModel()
 
     var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: 8) {
             Text("TimeTracker")
-                .font(.largeTitle)
+                .font(.title)
                 .fontWeight(.bold)
 
             TimeRangeSelector(selectedRange: $viewModel.selectedRange)
@@ -125,7 +125,7 @@ struct MenuBarView: View {
                 }
                 .frame(maxHeight: .infinity)
             } else {
-                VStack(spacing: 12) {
+                VStack(spacing: 6) {
                     StatsChartView(statistics: viewModel.statistics)
 
                     CategoryDetailView(statistics: viewModel.statistics)
@@ -134,8 +134,8 @@ struct MenuBarView: View {
                 }
             }
         }
-        .padding()
-        .frame(width: 400, height: 500)
+        .padding(12)
+        .frame(width: 320, height: 380)
         .onAppear {
             viewModel.checkAuthorizationAndLoad()
         }
