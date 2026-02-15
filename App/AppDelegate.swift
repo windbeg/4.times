@@ -27,8 +27,9 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     func setupPopover() {
         popover = NSPopover()
-        popover?.contentSize = NSSize(width: 400, height: 500)
+        popover?.contentSize = NSSize(width: 400, height: 550)
         popover?.behavior = .transient
+        popover?.animates = true
         popover?.contentViewController = NSHostingController(rootView: MenuBarView())
     }
 

@@ -72,19 +72,10 @@ struct MenuBarView: View {
     @State private var viewModel = MenuBarViewModel()
 
     var body: some View {
-        VStack(spacing: 8) {
-            Text("TimeTracker")
-                .font(.title)
-                .fontWeight(.bold)
-
-            TimeRangeSelector(selectedRange: $viewModel.selectedRange)
-                .onChange(of: viewModel.selectedRange) { _, _ in
-                    viewModel.checkAuthorizationAndLoad()
-                }
-
+        VStack(spacing: 0) {
             if viewModel.isLoading {
                 ProgressView("加载中...")
-                    .frame(maxHeight: .infinity)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if let error = viewModel.errorMessage {
                 VStack(spacing: 12) {
                     Image(systemName: "exclamationmark.triangle")
@@ -97,7 +88,7 @@ struct MenuBarView: View {
                     }
                     .buttonStyle(.borderedProminent)
                 }
-                .frame(maxHeight: .infinity)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if viewModel.statistics.isEmpty {
                 VStack(spacing: 12) {
                     Image(systemName: "calendar")
@@ -109,21 +100,29 @@ struct MenuBarView: View {
                         .font(.caption)
                         .foregroundColor(.secondary)
                 }
-                .frame(maxHeight: .infinity)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                VStack(spacing: 6) {
+                VStack(spacing: 0) {
+                    AppHeader(selectedRange: $viewModel.selectedRange)
+                        .onChange(of: viewModel.selectedRange) { _, _ in
+                            viewModel.checkAuthorizationAndLoad()
+                        }
+
                     StatsChartView(statistics: viewModel.statistics)
 
                     CategoryDetailView(statistics: viewModel.statistics)
 
-                    Spacer()
+                    Spacer(minLength: 0)
                 }
             }
         }
-        .padding(12)
-        .frame(width: 320, height: 380)
+        .background(Color.systemBackground)
+        .cornerRadius(20)
+        .shadow(radius: 10)
+        .frame(width: 400, height: 550)
         .onAppear {
             viewModel.checkAuthorizationAndLoad()
         }
     }
 }
+

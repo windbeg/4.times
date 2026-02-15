@@ -4,7 +4,7 @@ set -e
 
 echo "🔨 Building TimeTracker (Release)..."
 
-swift build -c release
+swift build -c release --disable-sandbox
 
 echo "📦 Creating .app bundle..."
 rm -rf TimeTracker.app

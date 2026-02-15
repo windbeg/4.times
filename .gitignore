@@ -4,3 +4,7 @@ TimeTracker.app
 *.dSYM/
 *.swp
 *~
+*.dmg
+*.zip
+*.html
+效果图说明.md

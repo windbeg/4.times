@@ -14,13 +14,11 @@
     <string>TimeTracker</string>
     <key>CFBundleIdentifier</key>
     <string>com.yourname.TimeTracker</string>
-    <key>CFBundleVersion</key>
-    <string>1.0</string>
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
     <key>CFBundleVersion</key>
-    <string>1.0.1</string>
+    <string>1.0.2</string>
     <key>CFBundleShortVersionString</key>
-    <string>1.0.1</string>
+    <string>1.0.2</string>
 </dict>
 </plist>

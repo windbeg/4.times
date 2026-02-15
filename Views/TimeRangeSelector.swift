@@ -4,22 +4,26 @@ struct TimeRangeSelector: View {
     @Binding var selectedRange: TimeRange
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 2) {
             ForEach(TimeRange.allCases, id: \.self) { range in
                 Button(action: {
-                    selectedRange = range
+                    withAnimation(.easeInOut(duration: 0.3)) {
+                        selectedRange = range
+                    }
                 }) {
                     Text(range.displayName)
-                        .font(.caption)
+                        .font(.system(size: 14))
                         .fontWeight(.medium)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 6)
-                        .background(selectedRange == range ? Color.accentColor : Color.gray.opacity(0.2))
-                        .foregroundColor(selectedRange == range ? .white : .primary)
-                        .cornerRadius(8)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 8)
+                        .background(selectedRange == range ? Color.white : Color.clear)
+                        .foregroundColor(selectedRange == range ? Color.blue : Color.secondary)
+                        .cornerRadius(100)
                 }
                 .buttonStyle(.plain)
             }
         }
+        .background(Color.morandiBackground)
+        .cornerRadius(100)
     }
 }

@@ -1,6 +1,6 @@
 import Foundation
 
-struct TimeStatistics: Identifiable {
+struct TimeStatistics: Identifiable, Hashable {
     let id = UUID()
     let calendarTitle: String
     let calendarColor: String
